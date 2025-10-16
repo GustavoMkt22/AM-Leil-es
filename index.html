@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AM Leilões — Cria, Recria e Engorda</title>
+  <meta name="description" content="AM Leilões — leilões de gado com experiência premium. Assista ao vivo, veja catálogo e agenda.">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Tipografia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Barra fixa (countdown) ===== -->
+  <div class="bar">
+    <div class="container row">
+      <span class="badge-live">🔨 Próximo leilão: <span id="nextLabel">—</span></span>
+      <div class="countdown" aria-live="polite">
+        <div class="cd"><strong id="dd">--</strong><span>dias</span></div>
+        <div class="cd"><strong id="hh">--</strong><span>horas</span></div>
+        <div class="cd"><strong id="mm">--</strong><span>min</span></div>
+        <div class="cd"><strong id="ss">--</strong><span>seg</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <header>
+  <!-- Mídia de fundo -->
+  <div class="hero-media">
+    <video autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Boi dourado minimalista de fundo -->
+  <div class="hero-ornament" aria-hidden="true"></div>
+
+  <!-- Overlay escura e dourada -->
+  <div class="hero-overlay"></div>
+
+  <!-- Topo: logo e título -->
+  <div class="container top">
+    <img src="logo.jpg" alt="Logo AM Leilões">
+    <div class="brand">
+      <h1>AM Leilões</h1>
+      <p>Cria • Recria • Engorda</p>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal do hero -->
+  <div class="container hero">
+    <h2 class="hero-accent">Experiência premium em leilões de gado</h2>
+    <p>Visual cinematográfico, pista ágil e catálogo objetivo. Participe ao vivo e feche negócios com transparência.</p>
+
+    <div class="cta-row">
+      <a href="https://wa.me/5563992015277" class="btn btn-primary">Falar no WhatsApp</a>
+      <a href="catalogo.pdf" class="btn btn-outline">Catálogo (PDF)</a>
+    </div>
+  </div>
+</header>
+
+
+  <!-- ===== Leilão ao vivo (LED no perímetro) ===== -->
+  <section class="section" id="live-section">
+    <div class="container">
+      <h2>Leilão ao vivo</h2>
+
+      <div id="live-container" class="card led-perimeter">
+        <div id="live-content" style="min-height:280px;display:grid;place-items:center">
+          <p style="color:#b9bfca">Verificando janela de transmissão…</p>
+        </div>
+
+        <!-- SVG da borda LED -->
+        <svg class="led-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldMove" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#f3e4ab"/>
+              <stop offset="50%"  stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#b9851f"/>
+            </linearGradient>
+            <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="1.2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect class="led-rect" x="0.5" y="0.5" width="97" height="97" rx="22" ry="22" pathLength="300"></rect>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Destaques ===== -->
+  <section class="section" aria-labelledby="tit-destaques">
+    <div class="container">
+      <h2 id="tit-destaques">Destaques do próximo leilão</h2>
+      <div id="destaques" class="snap reveal" role="list" aria-label="Carrossel de lotes"></div>
+      <div class="carousel-nav">
+        <button id="prevLot" class="carousel-btn" type="button" aria-label="Deslizar para a esquerda">←</button>
+        <button id="nextLot" class="carousel-btn" type="button" aria-label="Deslizar para a direita">→</button>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- ===== Serviços ===== -->
+  <section class="section">
+    <div class="container">
+      <h2>O que você encontra</h2>
+      <div class="grid cards-servicos reveal">
+        <article class="card"><h3><span class="icon icon-cow"></span> Cria</h3><p>Matrizes, bezerras e bezerros com procedência. Idade, peso e manejo informados.</p></article>
+        <article class="card"><h3><span class="icon icon-cow"></span> Recria</h3><p>Novilhas e garrotes com ganho de peso consistente e lotes homogêneos.</p></article>
+        <article class="card"><h3><span class="icon icon-hammer"></span> Engorda</h3><p>Animais prontos para terminação. Dados de dieta, sanidade e origem.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="section section--tight" aria-label="Indicadores">
+    <div class="container">
+      <div class="grid stats reveal">
+        <div class="stat"><div class="num" data-count="180">0</div><span>Lotes por mês</span></div>
+        <div class="stat"><div class="num" data-count="65">0</div><span>Fazendas vendedoras</span></div>
+        <div class="stat"><div class="num" data-count="28">0</div><span>Cidades atendidas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Agenda ===== -->
+  <section class="section">
+    <div class="container">
+      <h2>Agenda</h2>
+      <div id="agenda" class="agenda reveal"></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section">
+    <div class="container">
+      <h2>Perguntas frequentes</h2>
+      <div class="accordion reveal" id="faq">
+        <details open>
+          <summary>Como faço para dar lance?</summary>
+          <p>Fale no WhatsApp, envie seus dados para liberação e receba instruções. No dia, acompanhe ao vivo e confirme seus lances pelo canal oficial.</p>
+        </details>
+        <details>
+          <summary>Vocês ajudam com transporte?</summary>
+          <p>Indicamos transportadores parceiros. Combine valores e prazos diretamente após a compra.</p>
+        </details>
+        <details>
+          <summary>Quais documentos são exigidos?</summary>
+          <p>Documento com foto, endereço e, após arremate, GTA e notas conforme legislação.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contato ===== -->
+  <section class="section">
+    <div class="container reveal">
+      <div class="card" style="display:grid;grid-template-columns:1fr;gap:14px">
+        <div><h2>Contato AM Leilões</h2><p style="margin:.25rem 0 0;color:#b9bfca">Dúvidas, cadastro e regulamento.</p></div>
+        <div><p style="margin:.2rem 0 0"><strong>WhatsApp:</strong> (63) 9 9999-9999</p><p style="margin:.2rem 0 0"><strong>E-mail:</strong> contato@amleiloes.com.br</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Localização (mapa embutido) ===== -->
+  <section class="section">
+    <div class="container reveal">
+      <h2>Localização</h2>
+      <div class="card local-card" itemscope itemtype="https://schema.org/Place">
+        <p class="address-line">
+          <strong itemprop="name">AM Leilões</strong><br>
+          <span itemprop="address">Av. Goiás – sentido Cooperfrigu, Gurupi - TO</span>
+        </p>
+        <div class="local-actions">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/8MQXPCabUvoohdym9" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=Av.%20Goi%C3%A1s%20%E2%80%93%20sentido%20Cooperfrigu%2C%20Gurupi%20-%20TO" target="_blank" rel="noopener">Traçar rota</a>
+        </div>
+        <div class="map-wrap" itemprop="hasMap">
+          <iframe class="map-iframe" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.%20Goi%C3%A1s%20%E2%80%93%20sentido%20Cooperfrigu%2C%20Gurupi%20-%20TO&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rodapé ===== -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <small>© <span id="y"></span> AM Leilões. Todos os direitos reservados.</small>
+      <small><a href="politica-privacidade.html" style="color:#d8bf6a;text-decoration:none">Política de Privacidade</a></small>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
